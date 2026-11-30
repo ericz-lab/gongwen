@@ -26,7 +26,7 @@
     <script>(function(){var s=document.createElement("script");s.src="/_space/feedback.js";s.defer=true;document.head.appendChild(s)})()</script>
   </head>
   <body>
-    <!-- Full-bleed: the bar and main fill the window; nothing frames the app. -->
+    <!-- Full-bleed: the bar and the three regions fill the window; nothing frames the app. -->
     <header class="bar">
       <img class="logo" src="../icon.svg" alt="" />
       <h1 data-i18n="title"></h1>
@@ -38,8 +38,131 @@
         <button type="button" class="theme" id="theme"></button>
       </div>
     </header>
-    <main>
-      <p id="message" data-i18n="loading"></p>
+    <nav class="tabs" id="tabs" role="tablist">
+      <button type="button" role="tab" data-pane="list" data-i18n="tab_list"></button>
+      <button type="button" role="tab" data-pane="result" data-i18n="tab_result"></button>
+      <button type="button" role="tab" data-pane="convo" data-i18n="tab_convo"></button>
+    </nav>
+    <main id="main" data-pane="result">
+      <aside class="list" id="list">
+        <div class="list-head"><button type="button" class="btn" id="new" data-i18n="new"></button></div>
+        <ul id="docs"></ul>
+        <p class="muted line" id="list-empty" hidden data-i18n="list_empty"></p>
+      </aside>
+      <section class="result" id="result">
+        <div class="toolbar" id="toolbar" hidden>
+          <h2 id="doc-title"></h2>
+          <div class="actions" id="actions">
+            <a class="btn" id="download"><span class="wide" data-i18n="download"></span><span class="narrow" data-i18n="download_short"></span></a>
+            <button type="button" class="btn text" id="copy" data-i18n="copy"></button>
+            <a class="btn text" id="print" target="_blank" rel="noopener" data-i18n="print"></a>
+            <button type="button" class="btn text" id="versions" aria-expanded="false"></button>
+            <button type="button" class="btn text" id="delete" data-i18n="delete"></button>
+          </div>
+          <div class="actions" id="confirm" hidden>
+            <span class="muted" data-i18n="delete_ask"></span>
+            <button type="button" class="btn" id="delete-yes" data-i18n="delete_yes"></button>
+            <button type="button" class="btn text" id="delete-no" data-i18n="cancel"></button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="stage-strip" id="stage-strip" role="status" hidden></div>
+          <div class="vpanel" id="vpanel" hidden></div>
+          <div class="stage-note" id="stage-note"></div>
+          <div class="paper-wrap" id="paper-wrap" hidden>
+            <div class="paper-head" id="paper-head">
+              <div class="paper-info" id="paper-info"></div>
+              <label class="check"><input type="checkbox" id="redhead" /><span data-i18n="redhead_toggle"></span></label>
+            </div>
+            <div class="paper" id="paper"></div>
+            <p class="muted small honest" data-i18n="honest"></p>
+          </div>
+        </div>
+        <form class="new-form" id="form" hidden novalidate>
+          <p class="form-notice muted" id="form-notice" role="status" hidden></p>
+          <h2 data-i18n="form_title"></h2>
+          <div class="field">
+            <label class="field-label" for="f-kind" data-i18n="f_kind"></label>
+            <select name="kind" id="f-kind" aria-describedby="e-kind"></select>
+            <p class="field-error" id="e-kind" role="alert" hidden></p>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label class="field-label" for="f-issuer" data-i18n="f_issuer"></label>
+              <input type="text" name="issuer" id="f-issuer" maxlength="120" aria-describedby="e-issuer" />
+              <p class="field-error" id="e-issuer" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field-label" for="f-recipient" data-i18n="f_recipient"></label>
+              <input type="text" name="recipient" id="f-recipient" maxlength="120" aria-describedby="e-recipient" />
+              <p class="field-error" id="e-recipient" role="alert" hidden></p>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend data-i18n="f_relation"></legend>
+            <div class="pills">
+              <label><input type="radio" name="relation" value="up" /><span data-i18n="rel_up"></span></label>
+              <label><input type="radio" name="relation" value="down" /><span data-i18n="rel_down"></span></label>
+              <label><input type="radio" name="relation" value="parallel" /><span data-i18n="rel_parallel"></span></label>
+              <label><input type="radio" name="relation" value="public" /><span data-i18n="rel_public"></span></label>
+              <label><input type="radio" name="relation" value="unsure" checked /><span data-i18n="rel_unsure"></span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label class="field-label" for="f-facts" data-i18n="f_facts"></label>
+            <textarea name="facts" id="f-facts" rows="8" required aria-describedby="f-facts-note e-facts"></textarea>
+            <small class="muted" id="f-facts-note" data-i18n="f_facts_note"></small>
+            <p class="field-error" id="e-facts" role="alert" hidden></p>
+          </div>
+          <div class="row">
+            <fieldset class="field">
+              <legend data-i18n="f_length"></legend>
+              <div class="pills">
+                <label><input type="radio" name="length" value="short" /><span data-i18n="len_short"></span></label>
+                <label><input type="radio" name="length" value="standard" checked /><span data-i18n="len_standard"></span></label>
+                <label><input type="radio" name="length" value="long" /><span data-i18n="len_long"></span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <span data-i18n="f_layout"></span>
+              <label class="check"><input type="checkbox" name="redhead" value="1" id="f-redhead" /><span data-i18n="f_redhead"></span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="f-model" data-i18n="model"></label>
+            <select name="model" id="f-model" class="model-select" aria-describedby="e-model"></select>
+            <p class="field-error" id="e-model" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <span data-i18n="f_files"></span>
+            <label class="btn file-pick" id="f-files-pick"><span data-i18n="f_files_pick"></span><input type="file" name="files" id="f-files" multiple aria-describedby="f-files-note e-files" accept=".txt,.md,.markdown,text/plain,text/markdown" /></label>
+            <ul class="chips" id="f-files-list" hidden></ul>
+            <small class="muted" id="f-files-note" data-i18n="f_files_note"></small>
+            <p class="field-error" id="e-files" role="alert" hidden></p>
+          </div>
+          <div class="form-actions">
+            <p class="field-error" id="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn primary" id="f-submit" data-i18n="f_submit"></button>
+          </div>
+          <p class="muted small" data-i18n="honest"></p>
+        </form>
+      </section>
+      <section class="convo" id="convo">
+        <div class="messages" id="messages"></div>
+        <form class="composer" id="composer">
+          <textarea id="c-text" rows="3"></textarea>
+          <ul class="chips" id="c-files-list" hidden></ul>
+          <div class="composer-actions">
+            <p class="small c-error" id="c-error" role="alert" hidden></p>
+            <p class="muted small" id="c-hint" hidden></p>
+            <select id="c-model" class="model-select small-select"></select>
+            <label class="btn file-pick attach" id="c-attach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.5 3.5 0 0 1 5 5l-8.6 8.6a2 2 0 0 1-2.8-2.8L15.4 7"/></svg><input type="file" id="c-files" multiple accept=".txt,.md,.markdown,text/plain,text/markdown" /></label>
+            <button type="button" class="btn" id="c-stop" hidden data-i18n="stop"></button>
+            <button type="submit" class="btn primary" id="c-send" data-i18n="send"></button>
+          </div>
+          <p class="muted small c-note" id="c-model-note" hidden></p>
+        </form>
+      </section>
     </main>
     <script type="module" src="./app.ts"></script>
   </body>

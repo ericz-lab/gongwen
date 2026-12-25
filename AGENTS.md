@@ -157,5 +157,10 @@ unzip -t doc.docx && textutil -convert txt -stdout doc.docx   # a downloaded Wor
 - **Full-bleed**, **Chinese and English** (every string in both dictionaries in `public/app.ts`,
   `data-i18n` in the HTML, errors as codes), **theme** (system → light → dark, applied before first
   paint, tokens only; the paper preview is the one fixed white), **icon** (`icon.svg` is the tile and the favicon).
+- **System bar.** Inside ai-space the page's header folds away and the panel's one bar stands over it.
+  Every control in the header the person needs carries `data-space-item` (`="main"` for the main
+  action, `="back"` for the way out of what is open), or it cannot be reached there; the logo, the name,
+  中 / EN and the theme button do not. Keep the `bar.js` line in `<head>` and the `space-bar` listener in
+  `app.ts` (docs/app-spec.md#the-system-bar in ai-space).
 - **No fixed hosts**: relative URLs in the page, `SPACE_API_URL` on the server; the prompt and the
   skill name no host, home directory or absolute path (the document directory is passed at run time).

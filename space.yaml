@@ -2,7 +2,7 @@
 # (docs/app-packages.md, spec 2). Change it here, then `space app build gongwen`.
 spec: 2
 name: gongwen
-version: 0.1.4
+version: 0.1.5
 title: Official Documents
 description: Pick a kind of Chinese official document, give the facts, and an agent writes it in the proper form, ready to download as a Word file. Built on the open-source skill official-document-skill by Liuxiangjian-ai (github.com/Liuxiangjian-ai/official-document-skill, MIT).
 icon: icon.svg
